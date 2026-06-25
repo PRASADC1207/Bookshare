@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookShare - Share Knowledge, Change Lives</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <header class="primary-nav-bar">
+        <div class="nav-branding">
+            <i class="fas fa-book-reader branding-icon"></i>
+            <span class="branding-logo-text">BookShare</span>
+        </div>
+        <nav class="nav-links-grid">
+            <a href="/" class="nav-item active">Home</a>
+            <a href="/donate-books" class="nav-item">Donate Books</a>
+            <a href="/request-books" class="nav-item">Request Books</a>
+            <a href="/volunteer" class="nav-item">Volunteer</a>
+            <a href="/contact" class="nav-item">Contact Us</a>
+        </nav>
+    </header>
+
+    <section class="hero-cover-block">
+        <video autoplay loop muted playsinline class="hero-bg-video">
+            <source src="188807-883827737_medium.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        
+        <div class="hero-overlay-shade">
+            <h1 class="hero-title">Share Knowledge, Change Lives</h1>
+            <p class="hero-subtitle">Donate your used books and help students in need.</p>
+            <div class="hero-btn-row">
+                <a href="/donate-books" class="core-action-btn btn-yellow">Donate Books</a>
+                <a href="/request-books" class="core-action-btn btn-outline-white">Request Books</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="home-content-section bg-light">
+        <h2 class="section-main-title">How It Works</h2>
+        <div class="steps-grid-container">
+            <div class="step-card">
+                <div class="step-num-badge">1</div>
+                <h4>Register Profile</h4>
+                <p>Sign up smoothly as a verified Book Donor or Student claimant cell.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-num-badge">2</div>
+                <h4>Upload Details</h4>
+                <p>Donors quickly upload clear book titles, covers, and specification metadata.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-num-badge">3</div>
+                <h4>Request Books</h4>
+                <p>Students instantly search collective catalogs and request active claims.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-num-badge">4</div>
+                <h4>Shared Delivery</h4>
+                <p>Logistics cells verify inventory and deliver packages to destinations.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="home-content-section dynamic-impact-strip">
+        <div class="impact-grid-container">
+            <div class="impact-counter-item">
+                <h3 th:text="${booksDonated}">10,000+</h3>
+                <p>Total Books Donated</p>
+            </div>
+            <div class="impact-counter-item">
+                <h3 th:text="${studentsHelped}">8,000+</h3>
+                <p>Total Students Helped</p>
+            </div>
+            <div class="impact-counter-item">
+                <h3 th:text="${activeDonors}">1,200+</h3>
+                <p>Active Donors</p>
+            </div>
+            <div class="impact-counter-item">
+                <h3 th:text="${activeVolunteers}">250+</h3>
+                <p>Active Volunteers</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="home-content-section">
+        <h2 class="section-main-title">Key Features</h2>
+        <div class="features-grid-shelf">
+            <div class="feature-box">
+                <i class="fas fa-hand-holding-heart feature-icon"></i>
+                <h4>Easy Book Donation</h4>
+                <p>Seamless processing workflows to catalog your resources instantly.</p>
+            </div>
+            <div class="feature-box">
+                <i class="fas fa-graduation-cap feature-icon"></i>
+                <h4>Free Student Access</h4>
+                <p>Zero transactional pricing or baseline subscription matrices for claimants.</p>
+            </div>
+            <div class="feature-box">
+                <i class="fas fa-user-shield feature-icon"></i>
+                <h4>Secure User Accounts</h4>
+                <p>Strict parameter handling tracking data blocks and records safety protocols.</p>
+            </div>
+            <div class="feature-box">
+                <i class="fas fa-users-cog feature-icon"></i>
+                <h4>Community Support</h4>
+                <p>Active regional verified networks helping transit packages smoothly.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="home-content-section bg-light">
+        <h2 class="section-main-title">Book Categories</h2>
+        <div class="categories-flex-shelf">
+            <div class="category-pill-badge"><i class="fas fa-school"></i> School Books</div>
+            <div class="category-pill-badge"><i class="fas fa-university"></i> College Books</div>
+            <div class="category-pill-badge"><i class="fas fa-award"></i> Competitive Exam Books</div>
+            <div class="category-pill-badge"><i class="fas fa-book-open"></i> Story Books</div>
+            <div class="category-pill-badge"><i class="fas fa-atlas"></i> Reference Books</div>
+        </div>
+    </section>
+
+    <section class="home-content-section">
+        <h2 class="section-main-title">Recent Donations</h2>
+        <div class="donations-grid-rack">
+            <div class="book-rack-card" th:each="book : ${donations}">
+                <div class="book-thumb-frame">
+                    <img th:src="${book.img}" alt="Donated Book Cover">
+                </div>
+                <div class="book-card-details">
+                    <h4 th:text="${book.name}">Book Name</h4>
+                    <p class="donor-line">Donor: <span th:text="${book.donor}">Donor Name</span></p>
+                    <span th:text="${book.status}" th:classappend="${book.status == 'Available' ? 'badge-green' : 'badge-orange'}" class="status-tag-badge">Status</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="home-content-section bg-light">
+        <h2 class="section-main-title">What Our Community Says</h2>
+        <div class="testimonials-grid-shelf">
+            <div class="review-box-card">
+                <p class="quote-text">"I got my reference textbooks for competitive preparation completely free. BookShare changed my study loop!"</p>
+                <h5>— Student Review</h5>
+            </div>
+            <div class="review-box-card">
+                <p class="quote-text">"Giving away my old engineering notebooks feels amazing when it directly empowers another student cell locally."</p>
+                <h5>— Donor Review</h5>
+            </div>
+            <div class="review-box-card">
+                <p class="quote-text">"Managing distribution logs and sorting collections gives me pure social fulfillment every single weekend drive."</p>
+                <h5>— Volunteer Review</h5>
+            </div>
+        </div>
+    </section>
+
+    <section class="call-to-action-banner">
+        <h2>Ready to Make a Difference?</h2>
+        <p>Join hands with thousands of donors and volunteers across Tamil Nadu to scale literacy segments.</p>
+        <div class="cta-btn-row">
+            <a href="/donate-books" class="core-action-btn btn-yellow">Donate Now</a>
+            <a href="/request-books" class="core-action-btn btn-outline-white">Request Books</a>
+        </div>
+    </section>
+
+    <footer class="app-master-footer">
+        <div class="footer-columns-grid">
+            <div class="footer-col-item">
+                <h5>About BookShare</h5>
+                <p>A structured social initiative framework focused on executing smooth logistics pipelines to share old text volumes with underprivileged cells across India.</p>
+            </div>
+            <div class="footer-col-item">
+                <h5>Quick Links</h5>
+                <ul class="footer-links-list">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/donate-books">Donate Books</a></li>
+                    <li><a href="/request-books">Request Books</a></li>
+                    <li><a href="/volunteer">Volunteer</a></li>
+                </ul>
+            </div>
+            <div class="footer-col-item">
+                <h5>Contact Details</h5>
+                <ul class="footer-contact-specs">
+                    <li><i class="fas fa-envelope"></i> support@bookshare.org.in</li>
+                    <li><i class="fas fa-phone-alt"></i> +91 98425 23336</li>
+                    <li><i class="fas fa-map-marker-alt"></i> NGO complex, Tiruppur, India</li>
+                </ul>
+            </div>
+            <div class="footer-col-item">
+                <h5>Follow Us</h5>
+                <div class="footer-social-row">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-x-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-copyright-strip">
+            <p>&copy; 2026 BookShare Foundations India. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

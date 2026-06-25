@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - BookShare Core Help Desk</title>
+    <!-- FontAwesome Library Component Icons Package -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/contact.css">
+</head>
+<body>
+
+    <!-- DEEP BLUE NAVIGATION TOP COMPONENT STRIP -->
+    <header class="primary-nav-bar">
+        <div class="nav-branding">
+            <i class="fas fa-book-reader branding-icon"></i>
+            <span class="branding-logo-text">BookShare</span>
+        </div>
+        <nav class="nav-links-grid">
+            <a href="/" class="nav-item">Home</a>
+            <a href="/donate-books" class="nav-item">Donate Books</a>
+            <a href="/request-books" class="nav-item">Request Books</a>
+            <a href="/volunteer" class="nav-item">Volunteer</a>
+            <a href="/contact" class="nav-item active">Contact Us</a>
+        </nav>
+    </header>
+
+    <!-- CORE PANEL CONTENT ROW BOUNDARY WRAPPER -->
+    <main class="contact-layout-container">
+        
+        <!-- PAGE MAIN CORE HEADER BANNER -->
+        <div class="contact-main-header">
+            <h2>Contact Us</h2>
+            <p>"We're here to help you."</p>
+        </div>
+
+        <!-- TWO COLUMN ASYMMETRIC GRID FLOW SPLIT SYSTEM -->
+        <div class="contact-split-view">
+            
+            <!-- LEFT PANEL CLUSTERS COLUMN: INFOGRAPHIC INFO & SOCIAL DETAILS -->
+            <div class="contact-specs-sidebar">
+                
+                <div class="info-widget-card border-top-navy">
+                    <h3>BookShare Foundations India</h3>
+                    <ul class="specs-details-list">
+                        <li><i class="fas fa-map-marked-alt text-blue"></i> <span><strong>Address:</strong> 3335, NGO Avenue, Block-B Sector 4, Tiruppur - 641601, Tamil Nadu, India.</span></li>
+                        <li><i class="fas fa-envelope-open-text text-green"></i> <span><strong>Email:</strong> helpdesk@bookshare.org.in</span></li>
+                        <li><i class="fas fa-headset text-orange"></i> <span><strong>Phone Number:</strong> +91 421 567 8987 / +91 98425 23336</span></li>
+                        <li><i class="fas fa-business-time text-purple"></i> <span><strong>Working Hours:</strong> Mon - Sat: 9:00 AM - 6:00 PM (IST)</span></li>
+                    </ul>
+                </div>
+
+                <!-- SOCIAL MEDIA ROW LINK BUTTON TIERS -->
+                <div class="info-widget-card text-center bg-light-tint">
+                    <h4>Connect Socially</h4>
+                    <div class="social-channels-flex-row">
+                        <a href="#" class="social-icon-btn fb" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon-btn insta" title="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon-btn ln" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-icon-btn tw" title="Twitter (X)"><i class="fab fa-x-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT PANEL CLUSTERS COLUMN: DYNAMIC SECURE ENTRY FORM MATRIX -->
+            <div class="contact-form-main-deck">
+                
+                <!-- STATE SUCCESS ALERTER FLASH FEEDBACK BADGE BANNER BOX -->
+                <div th:if="${contactSuccess}" class="alert-box-success-ticket">
+                    <i class="fas fa-paper-plane"></i> <span th:text="${contactSuccess}"></span>
+                </div>
+
+                <div class="form-white-sheet-card">
+                    <h4>Just write us a message!</h4>
+                    
+                    <form action="/contact/execute-submit" method="POST" class="interactive-input-grid">
+                        
+                        <div class="form-input-row-flex">
+                            <div class="input-field-cell flex-1">
+                                <label>Full Name</label>
+                                <input type="text" name="fullName" placeholder="Enter your full name" required>
+                            </div>
+                        </div>
+
+                        <div class="form-input-row-flex">
+                            <div class="input-field-cell flex-1">
+                                <label>Email Address</label>
+                                <input type="email" name="email" placeholder="name@domain.com" required>
+                            </div>
+                            <div class="input-field-cell flex-1">
+                                <label>Mobile Number</label>
+                                <input type="tel" name="mobile" pattern="[0-9]{10}" placeholder="10-digit number" required>
+                            </div>
+                        </div>
+
+                        <div class="form-input-row-flex">
+                            <div class="input-field-cell flex-1">
+                                <label>Support Type</label>
+                                <select name="supportType" required>
+                                    <option value="" disabled selected>Choose Support Categories</option>
+                                    <option value="General Inquiry">General Inquiry</option>
+                                    <option value="Book Donation Help">Book Donation Help</option>
+                                    <option value="Book Request Help">Book Request Help</option>
+                                    <option value="Volunteer Support">Volunteer Support</option>
+                                    <option value="Feedback / Suggestions">Feedback / Suggestions</option>
+                                </select>
+                            </div>
+                            <div class="input-field-cell flex-1">
+                                <label>Subject</label>
+                                <input type="text" name="subject" placeholder="Summary statement context ticket" required>
+                            </div>
+                        </div>
+
+                        <div class="form-input-row-flex">
+                            <div class="input-field-cell flex-1">
+                                <label>Message Description</label>
+                                <textarea name="message" rows="4" placeholder="Type your detailed remarks or specific core questions query blocks here..." required></textarea>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="form-submit-trigger-btn">Submit</button>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- FAQ SECTION: ACCORDION COMPONENT COLLAPSIBLE ARRAY TIERS -->
+        <section class="faq-accordion-block-section">
+            <h3 class="faq-section-title"><i class="fas fa-question-circle"></i> Frequently Asked Questions (FAQ)</h3>
+            
+            <div class="accordion-rack">
+                
+                <div class="accordion-item-node">
+                    <button class="accordion-panel-header" onclick="toggleFaqAccordion(this)">
+                        <span>How to donate books?</span>
+                        <i class="fas fa-chevron-down arrow-indicator"></i>
+                    </button>
+                    <div class="accordion-panel-content">
+                        <p>Po to the 'Donate Books' view navbar tier page tab. Input your localized donor validation parameters profile along with book title logs data, and our pickup cell will coordinate parcel routing directly from your door step.</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item-node">
+                    <button class="accordion-panel-header" onclick="toggleFaqAccordion(this)">
+                        <span>How to request books?</span>
+                        <i class="fas fa-chevron-down arrow-indicator"></i>
+                    </button>
+                    <div class="accordion-panel-content">
+                        <p>Students can navigate straight to our 'Request Books' pipeline repository layout page. Use the filter bars to query active stock catalogs lists arrays. Confirm item code selection index, upload tracking details form fields, and click Submit Request button.</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item-node">
+                    <button class="accordion-panel-header" onclick="toggleFaqAccordion(this)">
+                        <span>How to become a volunteer?</span>
+                        <i class="fas fa-chevron-down arrow-indicator"></i>
+                    </button>
+                    <div class="accordion-panel-content">
+                        <p>Head to the 'Volunteer' portal tier dashboard section link. Choose specialized interest categories boxes metrics (Book sorting, transit distribution tracking, or core tech maintenance help blocks) and submit details.</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item-node">
+                    <button class="accordion-panel-header" onclick="toggleFaqAccordion(this)">
+                        <span>How long does approval take?</span>
+                        <i class="fas fa-chevron-down arrow-indicator"></i>
+                    </button>
+                    <div class="accordion-panel-content">
+                        <p>Our localized verification cells process structural checklist tracking parameters within 48-72 operational system working hours baseline. Notification dispatch receipts are logged immediately to your registered smartphone parameters mobile numbers or emails.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- INLINE ACCORDION LOGIC CORE JAVASCRIPT ANIMATOR STRIP -->
+    <script>
+        function toggleFaqAccordion(elementNode) {
+            var activeState = elementNode.classList.toggle("active-node");
+            var contentPanel = elementNode.nextElementSibling;
+            var arrow = elementNode.querySelector(".arrow-indicator");
+            
+            if (activeState) {
+                contentPanel.style.display = "block";
+                arrow.style.transform = "rotate(180deg)";
+                elementNode.style.backgroundColor = "#e2e8f0";
+            } else {
+                contentPanel.style.display = "none";
+                arrow.style.transform = "rotate(0deg)";
+                elementNode.style.backgroundColor = "#f1f5f9";
+            }
+        }
+    </script>
+</body>
+</html>

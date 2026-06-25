@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request a Book - BookShare Repository</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/request.css">
+</head>
+<body>
+
+    <header class="primary-nav-bar">
+        <div class="nav-branding">
+            <i class="fas fa-book-reader branding-icon"></i>
+            <span class="branding-logo-text">BookShare</span>
+        </div>
+        <nav class="nav-links-grid">
+            <a href="/" class="nav-item">Home</a>
+            <a href="/donate-books" class="nav-item">Donate Books</a>
+            <a href="/request-books" class="nav-item active">Request Books</a>
+            <a href="/volunteer" class="nav-item">Volunteer</a>
+            <a href="/contact" class="nav-item">Contact Us</a>
+        </nav>
+    </header>
+
+    <main class="request-page-container">
+        <div class="request-master-card">
+            
+            <div class="request-header-banner">
+                <h2>Request a Book</h2>
+                <p>"Find and request books for your studies."</p>
+            </div>
+
+            <div th:if="${param.claimSuccess}" class="banner-alert-success">
+                <i class="fas fa-check-circle"></i> <span>Request Registered! BookShare logistics team will verify the availability data and process shipping dispatch coordinates soon.</span>
+            </div>
+
+            <form action="/requests/execute-claim" method="POST" class="master-interactive-form">
+                
+                <fieldset class="form-section-fieldset">
+                    <legend><i class="fas fa-user-graduate"></i> Student Details</legend>
+                    <div class="form-input-row">
+                        <div class="input-cell flex-1">
+                            <label>Student Name</label>
+                            <input type="text" name="studentName" placeholder="Enter full legal name" required>
+                        </div>
+                        <div class="input-cell flex-1">
+                            <label>Register Number</label>
+                            <input type="text" name="registerNumber" placeholder="e.g. 713622104001" required>
+                        </div>
+                    </div>
+                    <div class="form-input-row">
+                        <div class="input-cell flex-1">
+                            <label>College / School Name</label>
+                            <input type="text" name="institution" placeholder="Enter institute complete name" required>
+                        </div>
+                        <div class="input-cell flex-1">
+                            <label>Email Address</label>
+                            <input type="email" name="email" placeholder="student@example.com" required>
+                        </div>
+                    </div>
+                    <div class="form-input-row">
+                        <div class="input-cell flex-1">
+                            <label>Mobile Number</label>
+                            <input type="tel" name="mobile" pattern="[0-9]{10}" placeholder="10-digit smartphone mobile number" required>
+                        </div>
+                        <div class="input-cell flex-1">
+                            <label>City</label>
+                            <input type="text" name="city" placeholder="e.g. Tiruppur" required>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset class="form-section-fieldset bg-filter-bar">
+                    <legend><i class="fas fa-search-plus"></i> Book Search Catalog Filters</legend>
+                    <div class="form-input-row">
+                        <div class="input-cell flex-1">
+                            <input type="text" id="searchTitle" placeholder="Search Book Name..." onkeyup="filterCatalogSearch()">
+                        </div>
+                        <div class="input-cell flex-1">
+                            <input type="text" id="searchAuthor" placeholder="Search Author..." onkeyup="filterCatalogSearch()">
+                        </div>
+                        <div class="input-cell flex-1">
+                            <select id="searchCategory" onchange="filterCatalogSearch()">
+                                <option value="">All Categories</option>
+                                <option value="School Book">School Book</option>
+                                <option value="College Book">College Book</option>
+                                <option value="Competitive Exam Book">Competitive Exam Book</option>
+                                <option value="Story Book">Story Book</option>
+                            </select>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <div class="catalog-shelf-block">
+                    <label class="block-field-main-label">Available Books Inventory List <span class="badge-count">(Select one target book below)</span></label>
+                    
+                    <div class="inventory-cards-layout-grid" id="catalogGridItems">
+                        <div class="inventory-item-card" th:each="book : ${availableBooks}" th:data-title="${book.title}" th:data-author="${book.author}" th:data-cat="${book.category}">
+                            <div class="thumb-frame">
+                                <img th:src="${book.img}" alt="Stock Book Image Cover">
+                            </div>
+                            <div class="card-meta-details">
+                                <span class="category-tag" th:text="${book.category}">Category</span>
+                                <h4 th:text="${book.title}">Book Title</h4>
+                                <p class="author-line">Author: <span th:text="${book.author}">Author Name</span></p>
+                                <p class="condition-line">Condition: <span class="badge-state" th:text="${book.condition}">Good</span></p>
+                                
+                                <label class="select-click-trigger">
+                                    <input type="radio" name="selectedBookId" th:value="${book.id}" required>
+                                    <span class="custom-click-btn">Select Target</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <fieldset class="form-section-fieldset">
+                    <legend><i class="fas fa-clipboard-list"></i> Request Details</legend>
+                    <div class="form-input-row">
+                        <div class="input-cell flex-1">
+                            <label>Purpose of Request</label>
+                            <select name="purpose" required>
+                                <option value="" disabled selected>Select specific utility track</option>
+                                <option value="Academic Study">Academic Study</option>
+                                <option value="Competitive Exam">Competitive Exam</option>
+                                <option value="Research">Research</option>
+                                <option value="Personal Reading">Personal Reading</option>
+                            </select>
+                        </div>
+                        <div class="input-cell flex-1">
+                            <label>Required Duration (In Weeks)</label>
+                            <input type="number" name="duration" min="1" max="24" placeholder="e.g. 12" required>
+                        </div>
+                    </div>
+                    <div class="form-input-row">
+                        <div class="input-cell flex-1">
+                            <label>Additional Notes</label>
+                            <textarea name="notes" rows="2" placeholder="Add additional remarks regarding specific layout requirements or chapters data blocks..."></textarea>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset class="form-section-fieldset">
+                    <legend><i class="fas fa-map-marked-alt"></i> Delivery Details</legend>
+                    <div class="form-input-row">
+                        <div class="input-cell flex-1">
+                            <label>Address Specification (Door/Street Block)</label>
+                            <input type="text" name="address" placeholder="Enter detailed shipping location address" required>
+                        </div>
+                    </div>
+                    <div class="form-input-row">
+                        <div class="input-cell flex-1">
+                            <label>City</label>
+                            <input type="text" name="shipCity" placeholder="e.g. Erode" required>
+                        </div>
+                        <div class="input-cell flex-1">
+                            <label>State</label>
+                            <input type="text" name="shipState" placeholder="e.g. Tamil Nadu" required>
+                        </div>
+                        <div class="input-cell flex-1">
+                            <label>Pincode</label>
+                            <input type="text" name="pincode" pattern="[0-9]{6}" placeholder="6-digit zip postal code" required>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <div class="declaration-checkbox-strip">
+                    <input type="checkbox" id="responsibilityCheck" required>
+                    <label th:for="responsibilityCheck">I will use the book responsibly.</label>
+                </div>
+
+                <button type="submit" class="form-submit-master-btn">Request Book</button>
+
+            </form>
+        </div>
+    </main>
+
+    <script>
+        function filterCatalogSearch() {
+            var titleInput = document.getElementById('searchTitle').value.toLowerCase();
+            var authorInput = document.getElementById('searchAuthor').value.toLowerCase();
+            var catInput = document.getElementById('searchCategory').value.toLowerCase();
+            
+            var cards = document.getElementsByClassName('inventory-item-card');
+            
+            for (var i = 0; i < cards.length; i++) {
+                var title = cards[i].getAttribute('data-title').toLowerCase();
+                var author = cards[i].getAttribute('data-author').toLowerCase();
+                var category = cards[i].getAttribute('data-cat').toLowerCase();
+                
+                if (title.includes(titleInput) && author.includes(authorInput) && category.includes(catInput)) {
+                    cards[i].style.display = "flex";
+                } else {
+                    cards[i].style.display = "none";
+                }
+            }
+        }
+    </script>
+</body>
+</html>

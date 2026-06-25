@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donate Books - BookShare Registry</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/donate.css">
+</head>
+<body>
+
+    <header class="primary-nav-bar">
+        <div class="nav-branding">
+            <i class="fas fa-book-reader branding-icon"></i>
+            <span class="branding-logo-text">BookShare</span>
+        </div>
+        <nav class="nav-links-grid">
+            <a href="/" class="nav-item">Home</a>
+            <a href="/donate-books" class="nav-item active">Donate Books</a>
+            <a href="/request-books" class="nav-item">Request Books</a>
+            <a href="/volunteer" class="nav-item">Volunteer</a>
+            <a href="/contact" class="nav-item">Contact Us</a>
+        </nav>
+    </header>
+
+    <main class="form-page-container">
+        <div class="form-master-card">
+            
+            <div class="form-header-banner">
+                <h2>Donate Your Books</h2>
+                <p>"Give your used books a second life."</p>
+            </div>
+
+            <div th:if="${donateSuccess}" class="alert-banner-success">
+                <i class="fas fa-check-circle"></i> <span th:text="${donateSuccess}"></span>
+            </div>
+
+            <form action="/books/execute-donation" method="POST" enctype="multipart/form-data" class="master-interactive-form">
+                
+                <fieldset class="form-section-fieldset">
+                    <legend><i class="fas fa-user-tie"></i> Donor Details</legend>
+                    <div class="form-input-row">
+                        <div class="input-cell flex-1">
+                            <label>Full Name</label>
+                            <input type="text" name="fullName" placeholder="Enter donor full name" required>
+                        </div>
+                        <div class="input-cell flex-1">
+                            <label>Email Address</label>
+                            <input type="email" name="email" placeholder="name@domain.com" required>
+                        </div>
+                    </div>
+                    <div class="form-input-row">
+                        <div class="input-cell flex-1">
+                            <label>Mobile Number</label>
+                            <input type="tel" name="mobile" pattern="[0-9]{10}" placeholder="10-digit primary number" required>
+                        </div>
+                        <div class="input-cell flex-1">
+                            <label>City / Location</label>
+                            <input type="text" name="location" placeholder="e.g. Tiruppur" required>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset class="form-section-fieldset">
+                    <legend><i class="fas fa-book-open"></i> Book Details</legend>
+                    <div class="form-input-row">
+                        <div class="input-cell flex-1">
+                            <label>Book Title</label>
+                            <input type="text" name="bookTitle" placeholder="e.g. Core Java Volume I" required>
+                        </div>
+                        <div class="input-cell flex-1">
+                            <label>Author Name</label>
+                            <input type="text" name="authorName" placeholder="e.g. Cay S. Horstmann" required>
+                        </div>
+                    </div>
+                    <div class="form-input-row">
+                        <div class="input-cell flex-1">
+                            <label>Category</label>
+                            <select name="category" required>
+                                <option value="" disabled selected>Select Book Category</option>
+                                <option value="School Book">School Book</option>
+                                <option value="College Book">College Book</option>
+                                <option value="Competitive Exam Book">Competitive Exam Book</option>
+                                <option value="Story Book">Story Book</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="input-cell flex-1">
+                            <label>Subject</label>
+                            <input type="text" name="subject" placeholder="e.g. Computer Science / Physics" required>
+                        </div>
+                    </div>
+                    <div class="form-input-row">
+                        <div class="input-cell flex-1">
+                            <label>Edition</label>
+                            <input type="text" name="edition" placeholder="e.g. 11th Edition / 2024" required>
+                        </div>
+                        <div class="input-cell flex-1">
+                            <label>Language</label>
+                            <input type="text" name="language" placeholder="e.g. English / Tamil" required>
+                        </div>
+                        <div class="input-cell flex-0-5">
+                            <label>Number of Books</label>
+                            <input type="number" name="numBooks" min="1" max="100" value="1" required>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <div class="form-input-row align-start">
+                    
+                    <div class="input-cell flex-1">
+                        <label>Book Condition</label>
+                        <div class="radio-cards-grid">
+                            <label class="radio-card">
+                                <input type="radio" name="bookCondition" value="New" checked>
+                                <span><strong>New</strong> (Mint State)</span>
+                            </label>
+                            <label class="radio-card">
+                                <input type="radio" name="bookCondition" value="Good">
+                                <span><strong>Good</strong> (Minor Wear)</span>
+                            </label>
+                            <label class="radio-card">
+                                <input type="radio" name="bookCondition" value="Average">
+                                <span><strong>Average</strong> (Readable)</span>
+                            </label>
+                            <label class="radio-card">
+                                <input type="radio" name="bookCondition" value="Poor">
+                                <span><strong>Poor</strong> (Torn/Damaged)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="input-cell flex-1">
+                        <label>Book Image Assets</label>
+                        <div class="file-upload-block">
+                            <div class="file-row">
+                                <i class="fas fa-camera text-blue"></i>
+                                <span>Front Cover Image:</span>
+                                <input type="file" name="bookImage" accept="image/*">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-input-row">
+                    <div class="input-cell flex-1">
+                        <label>Description</label>
+                        <textarea name="description" rows="3" placeholder="Add additional notes about book state, missing pages, or syllabus details..."></textarea>
+                    </div>
+                </div>
+
+                <fieldset class="form-section-fieldset">
+                    <legend><i class="fas fa-truck-moving"></i> Delivery Option</legend>
+                    <div class="delivery-radio-row">
+                        <label class="delivery-pill">
+                            <input type="radio" name="deliveryOption" value="Self Delivery" checked>
+                            <span><i class="fas fa-people-carry"></i> Self Delivery</span>
+                        </label>
+                        <label class="delivery-pill">
+                            <input type="radio" name="deliveryOption" value="Pickup Required">
+                            <span><i class="fas fa-house-user"></i> Pickup Required</span>
+                        </label>
+                        <label class="delivery-pill">
+                            <input type="radio" name="deliveryOption" value="Courier Available">
+                            <span><i class="fas fa-box-open"></i> Courier Available</span>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <div class="declaration-checkbox-row">
+                    <input type="checkbox" id="declareCheck" required>
+                    <label th:for="declareCheck">I confirm that the information provided is correct.</label>
+                </div>
+
+                <button type="submit" class="form-submit-master-btn">Donate Book</button>
+
+            </form>
+        </div>
+    </main>
+
+</body>
+</html>

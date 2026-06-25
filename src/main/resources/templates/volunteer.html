@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Become a Volunteer - BookShare</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/volunteer.css">
+</head>
+<body>
+
+    <header class="primary-nav-bar">
+        <div class="nav-branding">
+            <i class="fas fa-book-reader branding-icon"></i>
+            <span class="branding-logo-text">BookShare</span>
+        </div>
+        <nav class="nav-links-grid">
+            <a href="/" class="nav-item">Home</a>
+            <a href="/donate-books" class="nav-item">Donate Books</a>
+            <a href="/request-books" class="nav-item">Request Books</a>
+            <a href="/volunteer" class="nav-item active">Volunteer</a>
+            <a href="/contact" class="nav-item">Contact Us</a>
+        </nav>
+    </header>
+
+    <main class="volunteer-page-container">
+        
+        <div class="page-main-header">
+            <h2>Become a Volunteer</h2>
+            <p>"Join us in spreading knowledge and helping students."</p>
+        </div>
+
+        <section class="why-volunteer-shelf">
+            <div class="why-card">
+                <i class="fas fa-graduation-cap why-icon color-blue"></i>
+                <h4>Support Education</h4>
+                <p>Be the bridge supplying reference blueprints to resource-dry student regions.</p>
+            </div>
+            <div class="why-card">
+                <i class="fas fa-hands-helping why-icon color-green"></i>
+                <h4>Help Students</h4>
+                <p>Directly scale opportunities for academic growth and empowerment frameworks.</p>
+            </div>
+            <div class="why-card">
+                <i class="fas fa-globe-asia why-icon color-orange"></i>
+                <h4>Community Service</h4>
+                <p>Execute weekend drop campaigns and log local community transit drives.</p>
+            </div>
+            <div class="why-card">
+                <i class="fas fa-chart-line why-icon color-purple"></i>
+                <h4>Gain Experience</h4>
+                <p>Sustain solid management tracking models and operational loop certifications.</p>
+            </div>
+        </section>
+
+        <div class="form-master-card-box">
+            
+            <div th:if="${volunteerSuccess}" class="alert-box-success-banner">
+                <i class="fas fa-user-check"></i> <span th:text="${volunteerSuccess}"></span>
+            </div>
+
+            <form action="/volunteer/execute-join" method="POST" class="master-interactive-form">
+                
+                <fieldset class="form-section-fieldset">
+                    <legend><i class="fas fa-id-card"></i> Volunteer Registration Form</legend>
+                    
+                    <div class="form-input-row">
+                        <div class="input-cell flex-2">
+                            <label>Full Name</label>
+                            <input type="text" name="fullName" placeholder="Enter full legal identity name" required>
+                        </div>
+                        <div class="input-cell flex-1">
+                            <label>Gender</label>
+                            <select name="gender" required>
+                                <option value="" disabled selected>Select Gender</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="input-cell flex-1">
+                            <label>Date of Birth</label>
+                            <input type="date" name="dob" required>
+                        </div>
+                    </div>
+
+                    <div class="form-input-row">
+                        <div class="input-cell flex-1">
+                            <label>Email Address</label>
+                            <input type="email" name="email" placeholder="name@domain.com" required>
+                        </div>
+                        <div class="input-cell flex-1">
+                            <label>Mobile Number</label>
+                            <input type="tel" name="mobile" pattern="[0-9]{10}" placeholder="10-digit mobile phone number" required>
+                        </div>
+                        <div class="input-cell flex-1">
+                            <label>College / Organization</label>
+                            <input type="text" name="organization" placeholder="e.g. PSG Institute" required>
+                        </div>
+                    </div>
+
+                    <div class="form-input-row">
+                        <div class="input-cell flex-1">
+                            <label>City</label>
+                            <input type="text" name="city" placeholder="e.g. Tiruppur" required>
+                        </div>
+                        <div class="input-cell flex-2">
+                            <label>Address Location Specification</label>
+                            <input type="text" name="address" placeholder="Enter complete residential address details" required>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <div class="form-multi-checkbox-grid">
+                    
+                    <fieldset class="form-section-fieldset flex-1">
+                        <legend><i class="fas fa-star"></i> Volunteer Interests</legend>
+                        <div class="checkbox-stack-list">
+                            <label class="check-item"><input type="checkbox" name="interests" value="Book Collection"><span>Book Collection</span></label>
+                            <label class="check-item"><input type="checkbox" name="interests" value="Book Distribution"><span>Book Distribution</span></label>
+                            <label class="check-item"><input type="checkbox" name="interests" value="Event Management"><span>Event Management</span></label>
+                            <label class="check-item"><input type="checkbox" name="interests" value="Social Media Promotion"><span>Social Media Promotion</span></label>
+                            <label class="check-item"><input type="checkbox" name="interests" value="Fundraising"><span>Fundraising</span></label>
+                            <label class="check-item"><input type="checkbox" name="interests" value="Technical Support"><span>Technical Support</span></label>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="form-section-fieldset flex-1">
+                        <legend><i class="fas fa-clock"></i> Availability Schedule</legend>
+                        <div class="checkbox-stack-list">
+                            <label class="check-item"><input type="checkbox" name="availability" value="Weekdays"><span>Weekdays</span></label>
+                            <label class="check-item"><input type="checkbox" name="availability" value="Weekends"><span>Weekends</span></label>
+                            <label class="check-item"><input type="checkbox" name="availability" value="Morning"><span>Morning Session</span></label>
+                            <label class="check-item"><input type="checkbox" name="availability" value="Afternoon"><span>Afternoon Session</span></label>
+                            <label class="check-item"><input type="checkbox" name="availability" value="Evening"><span>Evening Session</span></label>
+                        </div>
+                    </fieldset>
+                </div>
+
+                <fieldset class="form-section-fieldset">
+                    <legend><i class="fas fa-tools"></i> Skills Portfolio</legend>
+                    <div class="skills-flex-pills-row">
+                        <label class="skill-pill-box"><input type="checkbox" name="skills" value="Communication"><span>Communication</span></label>
+                        <label class="skill-pill-box"><input type="checkbox" name="skills" value="Leadership"><span>Leadership</span></label>
+                        <label class="skill-pill-box"><input type="checkbox" name="skills" value="Marketing"><span>Marketing</span></label>
+                        <label class="skill-pill-box"><input type="checkbox" name="skills" value="Computer Skills"><span>Computer Skills</span></label>
+                        <label class="skill-pill-box"><input type="checkbox" name="skills" value="Other Skills"><span>Other Skills</span></label>
+                    </div>
+                </fieldset>
+
+                <div class="form-input-row">
+                    <div class="input-cell flex-1">
+                        <label>Motivation: Why do you want to volunteer for BookShare?</label>
+                        <textarea name="motivation" rows="3" placeholder="Explain brief statements or remarks tracking your intent to join social service..." required></textarea>
+                    </div>
+                </div>
+
+                <div class="final-declaration-check-row">
+                    <input type="checkbox" id="volunteerDeclare" required>
+                    <label th:for="volunteerDeclare">I am willing to volunteer for social service activities.</label>
+                </div>
+
+                <button type="submit" class="form-submit-execute-btn">Join as Volunteer</button>
+
+            </form>
+        </div>
+    </main>
+
+</body>
+</html>

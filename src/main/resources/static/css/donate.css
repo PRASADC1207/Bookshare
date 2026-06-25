@@ -1,0 +1,125 @@
+/* Core Layout Container Design System Form Frameworks */
+.form-page-container {
+    max-width: 950px;
+    margin: 40px auto;
+    padding: 0 25px;
+}
+
+.form-master-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    box-shadow: 0 10px 15px -3px rgba(0,0,0,0.05);
+    overflow: hidden;
+}
+
+.form-header-banner {
+    background-color: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 30px;
+    text-align: center;
+}
+
+.form-header-banner h2 { font-size: 26px; color: #03065a; font-weight: 800; }
+.form-header-banner p { font-size: 14px; color: #64748b; font-style: italic; margin-top: 5px; }
+
+.master-interactive-form {
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.form-section-fieldset {
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.form-section-fieldset legend {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #03065a;
+    padding: 0 12px;
+}
+
+.form-section-fieldset legend i { margin-right: 6px; color: #3b82f6; }
+
+/* Inline Forms Field Layout Alignments Elements Matrices */
+.form-input-row { display: flex; gap: 20px; width: 100%; align-items: center; }
+.align-start { align-items: flex-start; }
+
+.input-cell { display: flex; flex-direction: column; gap: 6px; }
+.flex-1 { flex: 1; }
+.flex-0-5 { flex: 0.5; }
+
+.input-cell label, .form-input-row > label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #334155;
+}
+
+.input-cell input, .input-cell select, .input-cell textarea {
+    padding: 11px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #0f172a;
+    background-color: #f8fafc;
+    transition: all 0.2s;
+}
+
+.input-cell input:focus, .input-cell select:focus, .input-cell textarea:focus {
+    outline: none; border-color: #1d339b; box-shadow: 0 0 0 3px rgba(29, 51, 155, 0.12);
+}
+
+/* RADIO CARDS SHIFT TINT SYSTEM */
+.radio-cards-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; width: 100%; }
+.radio-card {
+    border: 1px solid #cbd5e1; border-radius: 6px; padding: 12px;
+    display: flex; align-items: center; gap: 10px; cursor: pointer; background-color: #f8fafc;
+}
+.radio-card input[type="radio"] { width: auto; cursor: pointer; }
+.radio-card span { font-size: 13.5px; color: #334155; }
+
+/* FILE ATTACH FILE DESIGN INTERFACES */
+.file-upload-block {
+    background-color: #f8fafc; border: 2px dashed #cbd5e1; border-radius: 8px; padding: 25px; text-align: center;
+}
+.file-row { display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: 13.5px; color: #475569; }
+.file-row i { font-size: 24px; }
+.file-row input[type="file"] { border: none; background: transparent; padding: 0; width: auto; font-size: 12px; }
+
+/* DELIVERY PILLS SELECTION DECK ARRANGEMENT */
+.delivery-radio-row { display: flex; gap: 15px; width: 100%; }
+.delivery-pill {
+    flex: 1; border: 1px solid #cbd5e1; border-radius: 6px; padding: 14px;
+    text-align: center; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+    background-color: #f8fafc; font-size: 14px; font-weight: 600; color: #475569;
+}
+.delivery-pill input { width: auto; cursor: pointer; }
+.delivery-pill i { color: #3b82f6; }
+
+/* DECLARATION STRIP BOX */
+.declaration-checkbox-row { display: flex; align-items: center; gap: 10px; padding-left: 5px; margin-top: 10px; }
+.declaration-checkbox-row input { width: 16px; height: 16px; cursor: pointer; }
+.declaration-checkbox-row label { font-size: 14px; font-weight: 600; color: #334155; cursor: pointer; }
+
+/* BIG MASTER SUBMIT ACTION SUBMIT TRIGGER BUTTON CONTROL */
+.form-submit-master-btn {
+    background-color: #03065a; color: #ffffff; border: none; padding: 15px;
+    font-weight: 700; font-size: 16px; border-radius: 6px; cursor: pointer;
+    text-transform: uppercase; letter-spacing: 0.5px; margin-top: 15px;
+    transition: background 0.2s;
+}
+.form-submit-master-btn:hover { background-color: #1d339b; }
+
+/* FLASH MESSAGE NOTIFICATION POPUP ALERTER BOX INTERFACE LINE LINK */
+.alert-banner-success {
+    background-color: #f0fdf4; color: #166534; padding: 15px 30px;
+    border-bottom: 1px solid #bbf7d0; border-left: 5px solid #22c55e;
+    font-weight: 600; font-size: 14px; display: flex; align-items: center; gap: 10px;
+}
